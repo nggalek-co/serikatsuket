@@ -1,5 +1,8 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { getEmDashEntry, getMenuWithCacheHint, getSiteSettingsWithCacheHint } from 'emdash';
+import { createPublicPageContext } from 'emdash/page';
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from 'emdash/ui';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
@@ -9,10 +12,44 @@ interface Props {
   description?: string;
 }
 
-const {
-  title = 'Serikat Suket Angrembuyung',
-  description = 'Kolektif seni multi disiplin berbasis di Trenggalek, Jawa Timur, Indonesia.',
-} = Astro.props;
+const { title, description } = Astro.props;
+
+const [settingsResult, menuResult, pengaturanResult] = await Promise.all([
+  getSiteSettingsWithCacheHint(),
+  getMenuWithCacheHint('primary'),
+  getEmDashEntry('pengaturan', 'pengaturan'),
+]);
+if (Astro.cache?.enabled) {
+  Astro.cache.set(settingsResult.cacheHint);
+  Astro.cache.set(menuResult.cacheHint);
+  Astro.cache.set(pengaturanResult.cacheHint);
+}
+
+const settings = settingsResult.data;
+const siteTitle = settings.title ?? 'Serikat Suket Angrembuyung';
+const siteTagline =
+  settings.tagline ??
+  'Kolektif seni multi disiplin berbasis di Trenggalek, Jawa Timur, Indonesia.';
+const pageTitle = title ?? siteTitle;
+const titleIncludesSiteName =
+  pageTitle === siteTitle || pageTitle.endsWith(` — ${siteTitle}`);
+const fullTitle = titleIncludesSiteName ? pageTitle : `${pageTitle} — ${siteTitle}`;
+const pageDescription = description ?? siteTagline;
+
+const page = createPublicPageContext({
+  Astro,
+  kind: 'custom',
+  pageType: 'website',
+  title: fullTitle,
+  pageTitle,
+  description: pageDescription,
+  siteName: siteTitle,
+});
+
+const footerLokasi =
+  pengaturanResult.entry?.data.footer_lokasi ?? 'Trenggalek, Jawa Timur';
+const footerBerdiri =
+  pengaturanResult.entry?.data.footer_berdiri ?? 'Berdiri 25 Agustus 2016';
 ---
 
 <!doctype html>
@@ -20,8 +57,8 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
+    <EmDashHead page={page} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,12 +68,14 @@ const {
     <ClientRouter />
   </head>
   <body>
-    <Header />
+    <EmDashBodyStart page={page} />
+    <Header menu={menuResult.data} />
     <main>
       <div class="container">
         <slot />
       </div>
     </main>
-    <Footer />
+    <Footer brand={siteTitle} lokasi={footerLokasi} berdiri={footerBerdiri} />
+    <EmDashBodyEnd page={page} />
   </body>
 </html>

@@ -1,32 +1,39 @@
 ---
-import { Image } from 'astro:assets';
+import { Image } from 'emdash/ui';
+import { getEmDashCollection } from 'emdash';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlaceholderImage from '../components/PlaceholderImage.astro';
-import { giatItems } from '../data/content';
+import { placeholderVariant, termLabel } from '../lib/cms';
+
+const { entries, error, cacheHint } = await getEmDashCollection('giat', {
+  orderBy: { urutan: 'asc' },
+});
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<BaseLayout title="Giat — Serikat Suket Angrembuyung">
+<BaseLayout title="Giat">
   <section class="giat-grid" aria-label="Daftar Giat">
-    {giatItems.map((item) => (
+    {entries.map((item) => (
       <article class="giat-card">
         <div class="hero-media">
-          {item.image ? (
+          {item.data.gambar_sampul ? (
             <Image
-              src={item.image}
-              alt={item.alt ?? item.title}
+              image={item.data.gambar_sampul}
+              alt={item.data.gambar_sampul.alt ?? item.data.judul}
               class="media-cover media-aspect-1-1"
             />
           ) : (
             <PlaceholderImage
-              label={item.placeholderLabel}
+              label={item.data.label_placeholder ?? `Placeholder · ${item.data.judul}`}
               aspect="1/1"
-              variant={item.variant}
+              variant={placeholderVariant(item.data.varian_placeholder)}
             />
           )}
         </div>
         <div>
-          <h2 class="giat-title">{item.title}</h2>
-          <p class="giat-tag">{item.tag}</p>
+          <h2 class="giat-title">{item.data.judul}</h2>
+          <p class="giat-tag">{termLabel(item.data.terms, 'kategori_giat') ?? item.data.deskripsi}</p>
         </div>
       </article>
     ))}

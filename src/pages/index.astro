@@ -1,31 +1,73 @@
 ---
-import { Image } from 'astro:assets';
+import { Image } from 'emdash/ui';
+import { getEmDashCollection, getEmDashEntry, getSiteSettings } from 'emdash';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import landingHero from '../assets/landing-hero.webp';
-import { praktikItems, giatItems } from '../data/content';
+import PlaceholderImage from '../components/PlaceholderImage.astro';
+import { hydrateTerms, placeholderVariant, termLabel } from '../lib/cms';
 
-const featuredGiat = giatItems.filter((item) => item.image).slice(0, 3);
+const { entry: beranda, error: berandaError, cacheHint } = await getEmDashEntry(
+  'beranda',
+  'beranda',
+  {
+    references: {
+      giat_unggulan: { limit: 3 },
+      praktik_unggulan: { limit: 6 },
+    },
+  },
+);
+if (berandaError) throw berandaError;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const settings = await getSiteSettings();
+const heroTitle = settings.title ?? 'Serikat Suket Angrembuyung';
+const introText =
+  beranda?.data.teks_intro ??
+  'Kolektif seni multi disiplin berbasis di Trenggalek, Jawa Timur (berdiri 25 Agustus 2016) yang berfokus pada pendokumentasian pengetahuan lokal, karya seni, dan isu ekologi.';
+const introLinkLabel = beranda?.data.label_tautan_intro ?? 'Tentang Kami';
+const heroImage = beranda?.data.gambar_hero;
+
+let featuredGiat = beranda?.references?.giat_unggulan?.entries ?? [];
+let featuredPraktik = beranda?.references?.praktik_unggulan?.entries ?? [];
+await hydrateTerms('giat', featuredGiat);
+
+if (featuredGiat.length === 0) {
+  const { entries, error, cacheHint: hint } = await getEmDashCollection('giat', {
+    orderBy: { urutan: 'asc' },
+    limit: 3,
+  });
+  if (error) throw error;
+  if (Astro.cache?.enabled) Astro.cache.set(hint);
+  featuredGiat = entries;
+}
+if (featuredPraktik.length === 0) {
+  const { entries, error, cacheHint: hint } = await getEmDashCollection('praktik', {
+    orderBy: { urutan: 'asc' },
+    limit: 6,
+  });
+  if (error) throw error;
+  if (Astro.cache?.enabled) Astro.cache.set(hint);
+  featuredPraktik = entries;
+}
 ---
 
-<BaseLayout title="Serikat Suket Angrembuyung">
+<BaseLayout>
   <section class="hero-section" aria-labelledby="hero-heading">
-    <h1 id="hero-heading" class="hero-title">SERIKAT SUKET ANGREMBUYUNG</h1>
-    <div class="hero-media hero-media--landing">
-      <Image
-        src={landingHero}
-        alt="Dokumentasi aktivitas melukis dan merekam di tengah persawahan Trenggalek"
-        class="media-cover hero-img"
-        loading="eager"
-      />
-    </div>
+    <h1 id="hero-heading" class="hero-title">{heroTitle}</h1>
+    {heroImage && (
+      <div class="hero-media hero-media--landing">
+        <Image
+          image={heroImage}
+          alt={heroImage.alt ?? 'Dokumentasi kegiatan Serikat Suket Angrembuyung'}
+          class="media-cover hero-img"
+          priority
+        />
+      </div>
+    )}
   </section>
 
   <section class="home-intro" aria-label="Ringkasan Kolektif">
-    <p class="home-intro-text">
-      Kolektif seni multi disiplin berbasis di Trenggalek, Jawa Timur (berdiri 25 Agustus 2016)
-      yang berfokus pada pendokumentasian pengetahuan lokal, karya seni, dan isu ekologi.
-    </p>
-    <a href="/tentang-kami" class="text-link">Tentang Kami →</a>
+    <p class="home-intro-text">{introText}</p>
+    <a href="/tentang-kami" class="text-link">{introLinkLabel} →</a>
   </section>
 
   <section class="home-section" aria-labelledby="home-praktik-heading">
@@ -34,16 +76,24 @@ const featuredGiat = giatItems.filter((item) => item.image).slice(0, 3);
       <a href="/praktik" class="text-link">Lihat Semua →</a>
     </div>
     <div class="home-praktik-grid">
-      {praktikItems.map((item) => (
+      {featuredPraktik.map((item) => (
         <a href="/praktik" class="home-mini-card">
           <div class="hero-media">
-            <Image
-              src={item.image}
-              alt={item.alt}
-              class="media-cover media-aspect-16-10"
-            />
+            {item.data.gambar_sampul ? (
+              <Image
+                image={item.data.gambar_sampul}
+                alt={item.data.gambar_sampul.alt ?? item.data.judul}
+                class="media-cover media-aspect-16-10"
+              />
+            ) : (
+              <PlaceholderImage
+                label={item.data.label_placeholder ?? `Placeholder · ${item.data.judul}`}
+                aspect="16/10"
+                variant={placeholderVariant(item.data.varian_placeholder)}
+              />
+            )}
           </div>
-          <h3 class="home-mini-title">{item.title}</h3>
+          <h3 class="home-mini-title">{item.data.judul}</h3>
         </a>
       ))}
     </div>
@@ -58,15 +108,23 @@ const featuredGiat = giatItems.filter((item) => item.image).slice(0, 3);
       {featuredGiat.map((item) => (
         <a href="/giat" class="home-giat-item">
           <div class="hero-media">
-            <Image
-              src={item.image!}
-              alt={item.alt ?? item.title}
-              class="media-cover media-aspect-1-1"
-            />
+            {item.data.gambar_sampul ? (
+              <Image
+                image={item.data.gambar_sampul}
+                alt={item.data.gambar_sampul.alt ?? item.data.judul}
+                class="media-cover media-aspect-1-1"
+              />
+            ) : (
+              <PlaceholderImage
+                label={item.data.label_placeholder ?? `Placeholder · ${item.data.judul}`}
+                aspect="1/1"
+                variant={placeholderVariant(item.data.varian_placeholder)}
+              />
+            )}
           </div>
           <div>
-            <h3 class="giat-title">{item.title}</h3>
-            <p class="giat-tag">{item.tag}</p>
+            <h3 class="giat-title">{item.data.judul}</h3>
+            <p class="giat-tag">{termLabel(item.data.terms, 'kategori_giat') ?? item.data.deskripsi}</p>
           </div>
         </a>
       ))}

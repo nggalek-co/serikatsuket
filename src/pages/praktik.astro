@@ -1,23 +1,39 @@
 ---
-import { Image } from 'astro:assets';
+import { Image } from 'emdash/ui';
+import { getEmDashCollection } from 'emdash';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { praktikItems } from '../data/content';
+import PlaceholderImage from '../components/PlaceholderImage.astro';
+import { placeholderVariant } from '../lib/cms';
+
+const { entries, error, cacheHint } = await getEmDashCollection('praktik', {
+  orderBy: { urutan: 'asc' },
+});
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<BaseLayout title="Praktik — Serikat Suket Angrembuyung">
+<BaseLayout title="Praktik">
   <section class="praktik-list" aria-label="Praktik Seni Kolektif">
-    {praktikItems.map((item) => (
-      <article class:list={['praktik-item', { 'praktik-item--reverse': item.reverse }]}>
+    {entries.map((item, index) => (
+      <article class:list={['praktik-item', { 'praktik-item--reverse': index % 2 === 1 }]}>
         <div class="praktik-media hero-media">
-          <Image
-            src={item.image}
-            alt={item.alt}
-            class="media-cover media-aspect-16-10"
-          />
+          {item.data.gambar_sampul ? (
+            <Image
+              image={item.data.gambar_sampul}
+              alt={item.data.gambar_sampul.alt ?? item.data.judul}
+              class="media-cover media-aspect-16-10"
+            />
+          ) : (
+            <PlaceholderImage
+              label={item.data.label_placeholder ?? `Placeholder · ${item.data.judul}`}
+              aspect="16/10"
+              variant={placeholderVariant(item.data.varian_placeholder)}
+            />
+          )}
         </div>
         <div class="praktik-content">
-          <h1 class="praktik-title">{item.title}</h1>
-          <p class="praktik-desc">{item.description}</p>
+          <h1 class="praktik-title">{item.data.judul}</h1>
+          <p class="praktik-desc">{item.data.deskripsi}</p>
         </div>
       </article>
     ))}

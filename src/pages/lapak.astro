@@ -1,13 +1,29 @@
 ---
+import { getEmDashCollection } from 'emdash';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EditorialCard from '../components/EditorialCard.astro';
-import { lapakItems } from '../data/content';
+import { placeholderVariant, termLabel } from '../lib/cms';
+
+const { entries, error, cacheHint } = await getEmDashCollection('lapak', {
+  orderBy: { urutan: 'asc' },
+});
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<BaseLayout title="Lapak — Serikat Suket Angrembuyung">
+<BaseLayout title="Lapak">
   <section class="card-grid-3" aria-label="Lapak Kolektif">
-    {lapakItems.map((item) => (
-      <EditorialCard item={item} />
+    {entries.map((item) => (
+      <EditorialCard
+        item={{
+          title: item.data.judul,
+          excerpt: item.data.ringkasan,
+          meta: item.data.harga != null ? String(item.data.harga) : termLabel(item.data.terms, 'kategori_lapak'),
+          image: item.data.gambar_sampul ?? null,
+          placeholderLabel: item.data.label_placeholder ?? `Placeholder · ${item.data.judul}`,
+          variant: placeholderVariant(item.data.varian_placeholder),
+        }}
+      />
     ))}
   </section>
 </BaseLayout>

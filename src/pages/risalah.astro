@@ -1,13 +1,29 @@
 ---
+import { getEmDashCollection } from 'emdash';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EditorialCard from '../components/EditorialCard.astro';
-import { risalahItems } from '../data/content';
+import { placeholderVariant } from '../lib/cms';
+
+const { entries, error, cacheHint } = await getEmDashCollection('risalah', {
+  orderBy: { urutan: 'asc' },
+});
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<BaseLayout title="Risalah — Serikat Suket Angrembuyung">
+<BaseLayout title="Risalah">
   <section class="card-grid-4" aria-label="Arsip Risalah">
-    {risalahItems.map((item) => (
-      <EditorialCard item={item} />
+    {entries.map((item) => (
+      <EditorialCard
+        item={{
+          title: item.data.judul,
+          excerpt: item.data.ringkasan,
+          meta: item.data.edisi,
+          image: item.data.gambar_sampul ?? null,
+          placeholderLabel: item.data.label_placeholder ?? `Placeholder · ${item.data.judul}`,
+          variant: placeholderVariant(item.data.varian_placeholder),
+        }}
+      />
     ))}
   </section>
 </BaseLayout>

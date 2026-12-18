@@ -1,0 +1,1402 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "id",
+  "meta": {
+    "name": "Serikat Suket Angrembuyung",
+    "description": "Model konten dan isi awal situs Serikat Suket Angrembuyung",
+    "author": "nggalek.co"
+  },
+  "settings": {
+    "title": "Serikat Suket Angrembuyung",
+    "tagline": "Kolektif seni multi disiplin berbasis di Trenggalek, Jawa Timur, Indonesia.",
+    "url": "https://serikatsuket.nggalek.co",
+    "timezone": "Asia/Jakarta",
+    "dateFormat": "d MMMM yyyy"
+  },
+  "collections": [
+    {
+      "slug": "beranda",
+      "label": "Beranda",
+      "labelSingular": "Beranda",
+      "description": "Konten halaman utama. Koleksi ini hanya berisi satu entri — edit entri yang tersedia, jangan membuat entri baru.",
+      "icon": "house",
+      "routable": false,
+      "group": "Halaman",
+      "sortOrder": 1,
+      "admin": {
+        "quickCreate": false
+      },
+      "fields": [
+        {
+          "slug": "gambar_hero",
+          "label": "Gambar Hero",
+          "type": "image",
+          "validation": {
+            "allowedMimeTypes": [
+              "image/"
+            ]
+          }
+        },
+        {
+          "slug": "teks_intro",
+          "label": "Teks Pengantar",
+          "type": "text",
+          "required": true,
+          "options": {
+            "rows": 3
+          },
+          "validation": {
+            "maxLength": 500
+          }
+        },
+        {
+          "slug": "label_tautan_intro",
+          "label": "Label Tautan Pengantar",
+          "type": "string",
+          "required": true,
+          "defaultValue": "Tentang Kami",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "giat_unggulan",
+          "label": "Giat Unggulan",
+          "type": "reference",
+          "validation": {
+            "targetCollection": "giat",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "praktik_unggulan",
+          "label": "Praktik Unggulan",
+          "type": "reference",
+          "validation": {
+            "targetCollection": "praktik",
+            "multiple": true
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tentang",
+      "label": "Tentang Kami",
+      "labelSingular": "Tentang Kami",
+      "description": "Konten halaman Tentang Kami. Koleksi ini hanya berisi satu entri — edit entri yang tersedia, jangan membuat entri baru.",
+      "icon": "info",
+      "routable": false,
+      "group": "Halaman",
+      "sortOrder": 2,
+      "admin": {
+        "quickCreate": false
+      },
+      "fields": [
+        {
+          "slug": "paragraf",
+          "label": "Paragraf Utama",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "fakta",
+          "label": "Fakta Singkat",
+          "type": "repeater",
+          "validation": {
+            "minItems": 0,
+            "maxItems": 8,
+            "subFields": [
+              {
+                "slug": "istilah",
+                "label": "Istilah",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "keterangan",
+                "label": "Keterangan",
+                "type": "string",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "gambar",
+          "label": "Gambar Pendamping",
+          "type": "image",
+          "validation": {
+            "allowedMimeTypes": [
+              "image/"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pengaturan",
+      "label": "Pengaturan Website",
+      "labelSingular": "Pengaturan Website",
+      "description": "Pengaturan teks yang tampil di seluruh situs. Koleksi ini hanya berisi satu entri — edit entri yang tersedia, jangan membuat entri baru.",
+      "icon": "gear",
+      "routable": false,
+      "group": "Halaman",
+      "sortOrder": 3,
+      "admin": {
+        "quickCreate": false
+      },
+      "fields": [
+        {
+          "slug": "footer_lokasi",
+          "label": "Lokasi di Footer",
+          "type": "string",
+          "required": true,
+          "defaultValue": "Trenggalek, Jawa Timur",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "footer_berdiri",
+          "label": "Keterangan Berdiri di Footer",
+          "type": "string",
+          "required": true,
+          "defaultValue": "Berdiri 25 Agustus 2016",
+          "validation": {
+            "maxLength": 120
+          }
+        }
+      ]
+    },
+    {
+      "slug": "giat",
+      "label": "Giat",
+      "labelSingular": "Giat",
+      "description": "Program dan kegiatan kolektif yang ditampilkan di halaman Giat.",
+      "icon": "calendar-blank",
+      "routable": true,
+      "urlPattern": "/giat/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search"
+      ],
+      "titleField": "judul",
+      "sortOrder": 10,
+      "admin": {
+        "listColumns": [
+          "urutan"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "judul",
+          "label": "Judul",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "gambar_sampul",
+          "label": "Gambar Sampul",
+          "type": "image",
+          "validation": {
+            "allowedMimeTypes": [
+              "image/"
+            ]
+          }
+        },
+        {
+          "slug": "deskripsi",
+          "label": "Deskripsi",
+          "type": "text",
+          "options": {
+            "rows": 4
+          },
+          "validation": {
+            "maxLength": 1000
+          }
+        },
+        {
+          "slug": "konten",
+          "label": "Konten",
+          "type": "portableText"
+        },
+        {
+          "slug": "galeri",
+          "label": "Galeri",
+          "type": "repeater",
+          "validation": {
+            "minItems": 0,
+            "maxItems": 12,
+            "subFields": [
+              {
+                "slug": "gambar",
+                "label": "Gambar",
+                "type": "image",
+                "required": true
+              },
+              {
+                "slug": "keterangan",
+                "label": "Keterangan",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "urutan",
+          "label": "Urutan",
+          "type": "integer",
+          "indexed": true,
+          "defaultValue": 0,
+          "validation": {
+            "min": 0,
+            "max": 9999
+          }
+        },
+        {
+          "slug": "label_placeholder",
+          "type": "string",
+          "label": "Label Placeholder",
+          "description": "Teks kecil pada bingkai gambar saat entri belum memiliki gambar sampul. Contoh: “Placeholder · Mulok 01”.",
+          "required": false
+        },
+        {
+          "slug": "varian_placeholder",
+          "label": "Varian Gambar Placeholder",
+          "type": "select",
+          "defaultValue": "field",
+          "validation": {
+            "options": [
+              "field",
+              "coast",
+              "ink",
+              "cinema",
+              "zine",
+              "archive"
+            ]
+          }
+        },
+        {
+          "slug": "adalah_placeholder",
+          "label": "Konten Placeholder",
+          "type": "boolean",
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "praktik",
+      "label": "Praktik",
+      "labelSingular": "Praktik",
+      "description": "Bidang praktik seni kolektif yang ditampilkan di halaman Praktik.",
+      "icon": "paint-brush",
+      "routable": true,
+      "urlPattern": "/praktik/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search"
+      ],
+      "titleField": "judul",
+      "sortOrder": 11,
+      "admin": {
+        "listColumns": [
+          "urutan"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "judul",
+          "label": "Judul",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "deskripsi",
+          "label": "Deskripsi",
+          "type": "text",
+          "required": true,
+          "options": {
+            "rows": 4
+          },
+          "validation": {
+            "maxLength": 1000
+          }
+        },
+        {
+          "slug": "gambar_sampul",
+          "label": "Gambar Sampul",
+          "type": "image",
+          "validation": {
+            "allowedMimeTypes": [
+              "image/"
+            ]
+          }
+        },
+        {
+          "slug": "konten",
+          "label": "Konten",
+          "type": "portableText"
+        },
+        {
+          "slug": "galeri",
+          "label": "Galeri",
+          "type": "repeater",
+          "validation": {
+            "minItems": 0,
+            "maxItems": 12,
+            "subFields": [
+              {
+                "slug": "gambar",
+                "label": "Gambar",
+                "type": "image",
+                "required": true
+              },
+              {
+                "slug": "keterangan",
+                "label": "Keterangan",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "urutan",
+          "label": "Urutan",
+          "type": "integer",
+          "indexed": true,
+          "defaultValue": 0,
+          "validation": {
+            "min": 0,
+            "max": 9999
+          }
+        },
+        {
+          "slug": "label_placeholder",
+          "type": "string",
+          "label": "Label Placeholder",
+          "description": "Teks kecil pada bingkai gambar saat entri belum memiliki gambar sampul. Contoh: “Placeholder · Mulok 01”.",
+          "required": false
+        },
+        {
+          "slug": "varian_placeholder",
+          "label": "Varian Gambar Placeholder",
+          "type": "select",
+          "defaultValue": "field",
+          "validation": {
+            "options": [
+              "field",
+              "coast",
+              "ink",
+              "cinema",
+              "zine",
+              "archive"
+            ]
+          }
+        },
+        {
+          "slug": "adalah_placeholder",
+          "label": "Konten Placeholder",
+          "type": "boolean",
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "mulok",
+      "label": "Mulok",
+      "labelSingular": "Mulok",
+      "description": "Muatan lokal: pengetahuan lokal, situs sejarah, dan arsip budaya.",
+      "icon": "mountains",
+      "routable": true,
+      "urlPattern": "/mulok/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search"
+      ],
+      "titleField": "judul",
+      "sortOrder": 12,
+      "admin": {
+        "listColumns": [
+          "urutan"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "judul",
+          "label": "Judul",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "ringkasan",
+          "label": "Ringkasan",
+          "type": "text",
+          "options": {
+            "rows": 3
+          },
+          "validation": {
+            "maxLength": 500
+          }
+        },
+        {
+          "slug": "gambar_sampul",
+          "label": "Gambar Sampul",
+          "type": "image",
+          "validation": {
+            "allowedMimeTypes": [
+              "image/"
+            ]
+          }
+        },
+        {
+          "slug": "konten",
+          "label": "Konten",
+          "type": "portableText"
+        },
+        {
+          "slug": "galeri",
+          "label": "Galeri",
+          "type": "repeater",
+          "validation": {
+            "minItems": 0,
+            "maxItems": 12,
+            "subFields": [
+              {
+                "slug": "gambar",
+                "label": "Gambar",
+                "type": "image",
+                "required": true
+              },
+              {
+                "slug": "keterangan",
+                "label": "Keterangan",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "urutan",
+          "label": "Urutan",
+          "type": "integer",
+          "indexed": true,
+          "defaultValue": 0,
+          "validation": {
+            "min": 0,
+            "max": 9999
+          }
+        },
+        {
+          "slug": "label_placeholder",
+          "type": "string",
+          "label": "Label Placeholder",
+          "description": "Teks kecil pada bingkai gambar saat entri belum memiliki gambar sampul. Contoh: “Placeholder · Mulok 01”.",
+          "required": false
+        },
+        {
+          "slug": "varian_placeholder",
+          "label": "Varian Gambar Placeholder",
+          "type": "select",
+          "defaultValue": "field",
+          "validation": {
+            "options": [
+              "field",
+              "coast",
+              "ink",
+              "cinema",
+              "zine",
+              "archive"
+            ]
+          }
+        },
+        {
+          "slug": "adalah_placeholder",
+          "label": "Konten Placeholder",
+          "type": "boolean",
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "risalah",
+      "label": "Risalah",
+      "labelSingular": "Risalah",
+      "description": "Risalah tahunan dan arsip cetak kolektif.",
+      "icon": "books",
+      "routable": true,
+      "urlPattern": "/risalah/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search"
+      ],
+      "titleField": "judul",
+      "sortOrder": 13,
+      "admin": {
+        "listColumns": [
+          "edisi",
+          "urutan"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "judul",
+          "label": "Judul",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "edisi",
+          "label": "Edisi",
+          "type": "string",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "ringkasan",
+          "label": "Ringkasan",
+          "type": "text",
+          "options": {
+            "rows": 3
+          },
+          "validation": {
+            "maxLength": 500
+          }
+        },
+        {
+          "slug": "berkas",
+          "label": "Berkas Terbitan",
+          "type": "file",
+          "validation": {
+            "allowedMimeTypes": [
+              "application/pdf"
+            ]
+          }
+        },
+        {
+          "slug": "gambar_sampul",
+          "label": "Gambar Sampul",
+          "type": "image",
+          "validation": {
+            "allowedMimeTypes": [
+              "image/"
+            ]
+          }
+        },
+        {
+          "slug": "konten",
+          "label": "Konten",
+          "type": "portableText"
+        },
+        {
+          "slug": "urutan",
+          "label": "Urutan",
+          "type": "integer",
+          "indexed": true,
+          "defaultValue": 0,
+          "validation": {
+            "min": 0,
+            "max": 9999
+          }
+        },
+        {
+          "slug": "label_placeholder",
+          "type": "string",
+          "label": "Label Placeholder",
+          "description": "Teks kecil pada bingkai gambar saat entri belum memiliki gambar sampul. Contoh: “Placeholder · Mulok 01”.",
+          "required": false
+        },
+        {
+          "slug": "varian_placeholder",
+          "label": "Varian Gambar Placeholder",
+          "type": "select",
+          "defaultValue": "archive",
+          "validation": {
+            "options": [
+              "field",
+              "coast",
+              "ink",
+              "cinema",
+              "zine",
+              "archive"
+            ]
+          }
+        },
+        {
+          "slug": "adalah_placeholder",
+          "label": "Konten Placeholder",
+          "type": "boolean",
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "lapak",
+      "label": "Lapak",
+      "labelSingular": "Lapak",
+      "description": "Katalog zine, karya rupa, dan merchandise kolektif. Katalog saja — tanpa keranjang atau pembayaran.",
+      "icon": "storefront",
+      "routable": true,
+      "urlPattern": "/lapak/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search"
+      ],
+      "titleField": "judul",
+      "sortOrder": 14,
+      "admin": {
+        "listColumns": [
+          "harga",
+          "urutan"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "judul",
+          "label": "Judul",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "harga",
+          "label": "Harga (Rp)",
+          "type": "number",
+          "validation": {
+            "min": 0
+          }
+        },
+        {
+          "slug": "tautan",
+          "label": "Tautan Pembelian",
+          "type": "url"
+        },
+        {
+          "slug": "ringkasan",
+          "label": "Ringkasan",
+          "type": "text",
+          "options": {
+            "rows": 3
+          },
+          "validation": {
+            "maxLength": 500
+          }
+        },
+        {
+          "slug": "gambar_sampul",
+          "label": "Gambar Sampul",
+          "type": "image",
+          "validation": {
+            "allowedMimeTypes": [
+              "image/"
+            ]
+          }
+        },
+        {
+          "slug": "konten",
+          "label": "Konten",
+          "type": "portableText"
+        },
+        {
+          "slug": "galeri",
+          "label": "Galeri",
+          "type": "repeater",
+          "validation": {
+            "minItems": 0,
+            "maxItems": 12,
+            "subFields": [
+              {
+                "slug": "gambar",
+                "label": "Gambar",
+                "type": "image",
+                "required": true
+              },
+              {
+                "slug": "keterangan",
+                "label": "Keterangan",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "urutan",
+          "label": "Urutan",
+          "type": "integer",
+          "indexed": true,
+          "defaultValue": 0,
+          "validation": {
+            "min": 0,
+            "max": 9999
+          }
+        },
+        {
+          "slug": "label_placeholder",
+          "type": "string",
+          "label": "Label Placeholder",
+          "description": "Teks kecil pada bingkai gambar saat entri belum memiliki gambar sampul. Contoh: “Placeholder · Mulok 01”.",
+          "required": false
+        },
+        {
+          "slug": "varian_placeholder",
+          "label": "Varian Gambar Placeholder",
+          "type": "select",
+          "defaultValue": "zine",
+          "validation": {
+            "options": [
+              "field",
+              "coast",
+              "ink",
+              "cinema",
+              "zine",
+              "archive"
+            ]
+          }
+        },
+        {
+          "slug": "adalah_placeholder",
+          "label": "Konten Placeholder",
+          "type": "boolean",
+          "defaultValue": false
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "kategori_giat",
+      "label": "Kategori Giat",
+      "labelSingular": "Kategori",
+      "collections": [
+        "giat"
+      ],
+      "terms": [
+        {
+          "slug": "pemutaran-diskusi",
+          "label": "Pemutaran & Diskusi"
+        },
+        {
+          "slug": "pameran-lokakarya",
+          "label": "Pameran & Lokakarya"
+        },
+        {
+          "slug": "ritual-dokumentasi",
+          "label": "Ritual & Dokumentasi"
+        },
+        {
+          "slug": "wawancara-arsip",
+          "label": "Wawancara & Arsip"
+        },
+        {
+          "slug": "pertunjukan-ekologi",
+          "label": "Pertunjukan Ekologi"
+        },
+        {
+          "slug": "festival-jejaring",
+          "label": "Festival & Jejaring"
+        }
+      ],
+      "hierarchical": false
+    },
+    {
+      "name": "kategori_mulok",
+      "label": "Kategori Mulok",
+      "labelSingular": "Kategori",
+      "collections": [
+        "mulok"
+      ],
+      "terms": [
+        {
+          "slug": "pengetahuan-lokal",
+          "label": "Pengetahuan Lokal"
+        },
+        {
+          "slug": "situs-sejarah",
+          "label": "Situs Sejarah"
+        },
+        {
+          "slug": "arsip-budaya",
+          "label": "Arsip Budaya"
+        }
+      ],
+      "hierarchical": false
+    },
+    {
+      "name": "kategori_lapak",
+      "label": "Kategori Lapak",
+      "labelSingular": "Kategori",
+      "collections": [
+        "lapak"
+      ],
+      "terms": [
+        {
+          "slug": "zine-cetak",
+          "label": "Zine & Cetak"
+        },
+        {
+          "slug": "karya-rupa",
+          "label": "Karya Rupa"
+        },
+        {
+          "slug": "merchandise",
+          "label": "Merchandise"
+        }
+      ],
+      "hierarchical": false
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Navigasi Utama",
+      "items": [
+        {
+          "type": "custom",
+          "label": "TENTANG KAMI",
+          "url": "/tentang-kami"
+        },
+        {
+          "type": "custom",
+          "label": "GIAT",
+          "url": "/giat"
+        },
+        {
+          "type": "custom",
+          "label": "MULOK",
+          "url": "/mulok"
+        },
+        {
+          "type": "custom",
+          "label": "PRAKTIK",
+          "url": "/praktik",
+          "cssClasses": "is-lower"
+        },
+        {
+          "type": "custom",
+          "label": "RISALAH",
+          "url": "/risalah",
+          "cssClasses": "is-lower"
+        },
+        {
+          "type": "custom",
+          "label": "LAPAK",
+          "url": "/lapak",
+          "cssClasses": "is-lower"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "giat": [
+      {
+        "id": "giat-simak-belukar",
+        "slug": "simak-belukar",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "gambar_sampul": {
+            "$media": {
+              "file": "assets/asset-web-ssa-5.webp",
+              "alt": "Pemutaran film dan diskusi malam hari dalam kegiatan Simak Belukar"
+            }
+          },
+          "urutan": 1,
+          "varian_placeholder": "cinema",
+          "adalah_placeholder": false,
+          "label_placeholder": "Placeholder · Simak Belukar"
+        },
+        "taxonomies": {
+          "kategori_giat": [
+            "pemutaran-diskusi"
+          ]
+        }
+      },
+      {
+        "id": "giat-mangsa-mangsi",
+        "slug": "mangsa-mangsi",
+        "status": "published",
+        "data": {
+          "judul": "Mangsa Mangsi",
+          "gambar_sampul": {
+            "$media": {
+              "file": "assets/asset-web-ssa-7.webp",
+              "alt": "Pameran gambar tinta berbingkai di ruang terbuka pada Mangsa Mangsi"
+            }
+          },
+          "urutan": 2,
+          "varian_placeholder": "ink",
+          "adalah_placeholder": false,
+          "label_placeholder": "Placeholder · Mangsa Mangsi"
+        },
+        "taxonomies": {
+          "kategori_giat": [
+            "pameran-lokakarya"
+          ]
+        }
+      },
+      {
+        "id": "giat-suran",
+        "slug": "suran",
+        "status": "published",
+        "data": {
+          "judul": "Suran",
+          "urutan": 3,
+          "varian_placeholder": "field",
+          "adalah_placeholder": false,
+          "label_placeholder": "Placeholder · Suran"
+        },
+        "taxonomies": {
+          "kategori_giat": [
+            "ritual-dokumentasi"
+          ]
+        }
+      },
+      {
+        "id": "giat-ngraseni",
+        "slug": "ngraseni",
+        "status": "published",
+        "data": {
+          "judul": "Ngraseni",
+          "gambar_sampul": {
+            "$media": {
+              "file": "assets/asset-web-ssa-6.webp",
+              "alt": "Dokumentasi wawancara narasumber seni dan budaya lokal dalam program Ngraseni"
+            }
+          },
+          "urutan": 4,
+          "varian_placeholder": "archive",
+          "adalah_placeholder": false,
+          "label_placeholder": "Placeholder · Ngraseni"
+        },
+        "taxonomies": {
+          "kategori_giat": [
+            "wawancara-arsip"
+          ]
+        }
+      },
+      {
+        "id": "giat-malam-alam",
+        "slug": "malam-alam",
+        "status": "published",
+        "data": {
+          "judul": "Malam Alam",
+          "urutan": 5,
+          "varian_placeholder": "coast",
+          "adalah_placeholder": false,
+          "label_placeholder": "Placeholder · Malam Alam"
+        },
+        "taxonomies": {
+          "kategori_giat": [
+            "pertunjukan-ekologi"
+          ]
+        }
+      },
+      {
+        "id": "giat-fjtt",
+        "slug": "fjtt",
+        "status": "published",
+        "data": {
+          "judul": "FJTT",
+          "urutan": 6,
+          "varian_placeholder": "zine",
+          "adalah_placeholder": false,
+          "label_placeholder": "Placeholder · FJTT"
+        },
+        "taxonomies": {
+          "kategori_giat": [
+            "festival-jejaring"
+          ]
+        }
+      }
+    ],
+    "praktik": [
+      {
+        "id": "praktik-rupa",
+        "slug": "rupa",
+        "status": "published",
+        "data": {
+          "judul": "RUPA",
+          "deskripsi": "Eksplorasi seni rupa, gambar, dan instalasi yang merespons ruang, ekologi, serta ingatan kolektif masyarakat Trenggalek.",
+          "gambar_sampul": {
+            "$media": {
+              "file": "assets/asset-web-ssa-2.webp",
+              "alt": "Tiga karya gambar berbingkai dari praktik seni rupa Serikat Suket Angrembuyung"
+            }
+          },
+          "urutan": 1,
+          "varian_placeholder": "field",
+          "adalah_placeholder": false,
+          "label_placeholder": "Placeholder · RUPA"
+        }
+      },
+      {
+        "id": "praktik-sinema",
+        "slug": "sinema",
+        "status": "published",
+        "data": {
+          "judul": "SINEMA",
+          "deskripsi": "Produksi film dokumenter dan sinema independen yang merekam keseharian pesisir, agraria, dan pengetahuan lokal.",
+          "gambar_sampul": {
+            "$media": {
+              "file": "assets/asset-web-ssa-3.webp",
+              "alt": "Proses pengambilan gambar wawancara dokumenter di pelabuhan nelayan Trenggalek"
+            }
+          },
+          "urutan": 2,
+          "varian_placeholder": "cinema",
+          "adalah_placeholder": false,
+          "label_placeholder": "Placeholder · SINEMA"
+        }
+      },
+      {
+        "id": "praktik-zine",
+        "slug": "zine-terbitan-lainnya",
+        "status": "published",
+        "data": {
+          "judul": "ZINE & TERBITAN LAINNYA",
+          "deskripsi": "Penerbitan zine, risalah tahunan, dan arsip cetak sebagai medium dokumentasi gagasan serta peristiwa seni.",
+          "gambar_sampul": {
+            "$media": {
+              "file": "assets/asset-web-ssa-4.webp",
+              "alt": "Zine Serikat Suket Mrajak Semi 2023 rekap tahunan arsip dan dokumentasi"
+            }
+          },
+          "urutan": 3,
+          "varian_placeholder": "zine",
+          "adalah_placeholder": false,
+          "label_placeholder": "Placeholder · Zine & Terbitan Lainnya"
+        }
+      }
+    ],
+    "mulok": [
+      {
+        "id": "mulok-pengetahuan-lokal",
+        "slug": "mulok-pengetahuan-lokal",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 1,
+          "varian_placeholder": "field",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Mulok 01"
+        },
+        "taxonomies": {
+          "kategori_mulok": [
+            "pengetahuan-lokal"
+          ]
+        }
+      },
+      {
+        "id": "mulok-situs-sejarah",
+        "slug": "mulok-situs-sejarah",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 2,
+          "varian_placeholder": "coast",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Mulok 02"
+        },
+        "taxonomies": {
+          "kategori_mulok": [
+            "situs-sejarah"
+          ]
+        }
+      },
+      {
+        "id": "mulok-arsip-budaya",
+        "slug": "mulok-arsip-budaya",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 3,
+          "varian_placeholder": "archive",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Mulok 03"
+        },
+        "taxonomies": {
+          "kategori_mulok": [
+            "arsip-budaya"
+          ]
+        }
+      }
+    ],
+    "risalah": [
+      {
+        "id": "risalah-01",
+        "slug": "risalah-01",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "edisi": "Risalah #01",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 1,
+          "varian_placeholder": "archive",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Risalah 1"
+        }
+      },
+      {
+        "id": "risalah-02",
+        "slug": "risalah-02",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "edisi": "Risalah #02",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 2,
+          "varian_placeholder": "field",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Risalah 2"
+        }
+      },
+      {
+        "id": "risalah-03",
+        "slug": "risalah-03",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "edisi": "Risalah #03",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 3,
+          "varian_placeholder": "archive",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Risalah 3"
+        }
+      },
+      {
+        "id": "risalah-04",
+        "slug": "risalah-04",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "edisi": "Risalah #04",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 4,
+          "varian_placeholder": "field",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Risalah 4"
+        }
+      },
+      {
+        "id": "risalah-05",
+        "slug": "risalah-05",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "edisi": "Risalah #05",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 5,
+          "varian_placeholder": "archive",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Risalah 5"
+        }
+      },
+      {
+        "id": "risalah-06",
+        "slug": "risalah-06",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "edisi": "Risalah #06",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 6,
+          "varian_placeholder": "field",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Risalah 6"
+        }
+      },
+      {
+        "id": "risalah-07",
+        "slug": "risalah-07",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "edisi": "Risalah #07",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 7,
+          "varian_placeholder": "archive",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Risalah 7"
+        }
+      },
+      {
+        "id": "risalah-08",
+        "slug": "risalah-08",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "edisi": "Risalah #08",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 8,
+          "varian_placeholder": "field",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Risalah 8"
+        }
+      }
+    ],
+    "lapak": [
+      {
+        "id": "lapak-zine-cetak",
+        "slug": "lapak-zine-cetak",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 1,
+          "varian_placeholder": "zine",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Lapak 01"
+        },
+        "taxonomies": {
+          "kategori_lapak": [
+            "zine-cetak"
+          ]
+        }
+      },
+      {
+        "id": "lapak-karya-rupa",
+        "slug": "lapak-karya-rupa",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 2,
+          "varian_placeholder": "ink",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Lapak 02"
+        },
+        "taxonomies": {
+          "kategori_lapak": [
+            "karya-rupa"
+          ]
+        }
+      },
+      {
+        "id": "lapak-merchandise",
+        "slug": "lapak-merchandise",
+        "status": "published",
+        "data": {
+          "judul": "Simak Belukar",
+          "ringkasan": "Serikat Suket adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek.",
+          "urutan": 3,
+          "varian_placeholder": "field",
+          "adalah_placeholder": true,
+          "label_placeholder": "Placeholder · Lapak 03"
+        },
+        "taxonomies": {
+          "kategori_lapak": [
+            "merchandise"
+          ]
+        }
+      }
+    ],
+    "beranda": [
+      {
+        "id": "beranda",
+        "data": {
+          "gambar_hero": {
+            "$media": {
+              "file": "assets/landing-hero.webp",
+              "alt": "Dokumentasi aktivitas melukis dan merekam di tengah persawahan Trenggalek"
+            }
+          },
+          "teks_intro": "Kolektif seni multi disiplin berbasis di Trenggalek, Jawa Timur (berdiri 25 Agustus 2016) yang berfokus pada pendokumentasian pengetahuan lokal, karya seni, dan isu ekologi.",
+          "label_tautan_intro": "Tentang Kami",
+          "giat_unggulan": [
+            "$ref:giat-simak-belukar",
+            "$ref:giat-mangsa-mangsi",
+            "$ref:giat-ngraseni"
+          ],
+          "praktik_unggulan": [
+            "$ref:praktik-rupa",
+            "$ref:praktik-sinema",
+            "$ref:praktik-zine"
+          ]
+        }
+      }
+    ],
+    "tentang": [
+      {
+        "id": "tentang",
+        "data": {
+          "paragraf": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "Serikat Suket Angrembuyung (SSA)",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": " adalah kolektif seni multi disiplin yang berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek, Jawa Timur, Indonesia. Kolektif ini merupakan wadah pemuda lokal Trenggalek yang meliputi mahasiswa, jurnalis, peneliti, pembuat film, seniman, dan pekerja kreatif lain yang memiliki kesadaran artistik untuk menyuarakan isu sosial, budaya, dan ekologi. Saat ini Serikat Suket fokus pada pendokumentasian dan pengarsipan pengetahuan lokal, karya seni, dan situs sejarah melalui berbagai medium."
+                }
+              ]
+            }
+          ],
+          "fakta": [
+            {
+              "istilah": "Berdiri",
+              "keterangan": "25 Agustus 2016"
+            },
+            {
+              "istilah": "Basis",
+              "keterangan": "Trenggalek, Jawa Timur"
+            }
+          ],
+          "gambar": {
+            "$media": {
+              "file": "assets/asset-ssa-1.webp",
+              "alt": "Tebing pesisir dan lanskap alam Trenggalek"
+            }
+          }
+        }
+      }
+    ],
+    "pengaturan": [
+      {
+        "id": "pengaturan",
+        "data": {
+          "footer_lokasi": "Trenggalek, Jawa Timur",
+          "footer_berdiri": "Berdiri 25 Agustus 2016"
+        }
+      }
+    ]
+  }
+}

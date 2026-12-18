@@ -1,10 +1,16 @@
 ---
 import { Image } from 'astro:assets';
+import type { Menu } from 'emdash';
 import logoSuket from '../assets/logo-serikat-suket.png';
 
+interface Props {
+  menu?: Menu | null;
+}
+
+const { menu } = Astro.props;
 const currentPath = Astro.url.pathname;
 
-const navItems = [
+const fallbackNavItems = [
   { label: 'TENTANG KAMI', href: '/tentang-kami', isLower: false },
   { label: 'GIAT', href: '/giat', isLower: false },
   { label: 'MULOK', href: '/mulok', isLower: false },
@@ -12,6 +18,13 @@ const navItems = [
   { label: 'RISALAH', href: '/risalah', isLower: true },
   { label: 'LAPAK', href: '/lapak', isLower: true },
 ];
+
+const navItems =
+  menu?.items?.map((item) => ({
+    label: item.label,
+    href: item.url,
+    isLower: item.cssClasses?.split(/\s+/).includes('is-lower') ?? false,
+  })) ?? fallbackNavItems;
 
 const isActive = (href: string) => {
   if (href === '/') return currentPath === '/';

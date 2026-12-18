@@ -1,8 +1,10 @@
 # build output
 dist/
 .cloudflare/
+.wrangler/
 # generated types
 .astro/
+emdash-env.d.ts
 
 # dependencies
 node_modules/

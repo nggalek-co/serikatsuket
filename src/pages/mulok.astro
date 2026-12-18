@@ -1,13 +1,29 @@
 ---
+import { getEmDashCollection } from 'emdash';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EditorialCard from '../components/EditorialCard.astro';
-import { mulokItems } from '../data/content';
+import { placeholderVariant, termLabel } from '../lib/cms';
+
+const { entries, error, cacheHint } = await getEmDashCollection('mulok', {
+  orderBy: { urutan: 'asc' },
+});
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<BaseLayout title="Mulok — Serikat Suket Angrembuyung">
+<BaseLayout title="Mulok">
   <section class="card-grid-3" aria-label="Muatan Lokal">
-    {mulokItems.map((item) => (
-      <EditorialCard item={item} />
+    {entries.map((item) => (
+      <EditorialCard
+        item={{
+          title: item.data.judul,
+          excerpt: item.data.ringkasan,
+          meta: termLabel(item.data.terms, 'kategori_mulok'),
+          image: item.data.gambar_sampul ?? null,
+          placeholderLabel: item.data.label_placeholder ?? `Placeholder · ${item.data.judul}`,
+          variant: placeholderVariant(item.data.varian_placeholder),
+        }}
+      />
     ))}
   </section>
 </BaseLayout>
