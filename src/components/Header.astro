@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import logoSuket from '../assets/logo-serikat-suket.png';
+
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { label: 'TENTANG KAMI', href: '/tentang-kami', isLower: false },
+  { label: 'GIAT', href: '/giat', isLower: false },
+  { label: 'MULOK', href: '/mulok', isLower: false },
+  { label: 'PRAKTIK', href: '/praktik', isLower: true },
+  { label: 'RISALAH', href: '/risalah', isLower: true },
+  { label: 'LAPAK', href: '/lapak', isLower: true },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
+---
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="brand-link" aria-label="Beranda Serikat Suket Angrembuyung">
+        <Image
+          src={logoSuket}
+          alt="Logo Serikat Suket Angrembuyung"
+          width={88}
+          height={116}
+          class="brand-mark brand-logo-img"
+          loading="eager"
+        />
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'nav-link',
+              { 'is-lower': item.isLower, 'is-active': isActive(item.href) },
+            ]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-nav-toggle
+      >
+        MENU
+      </button>
+    </div>
+
+    <nav id="mobile-menu" class="nav-mobile" aria-label="Navigasi seluler" data-nav-mobile>
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={['nav-link', { 'is-active': isActive(item.href) }]}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .brand-logo-img {
+    width: 44px;
+    height: auto;
+    object-fit: contain;
+    filter: brightness(0.35) saturate(1.25) contrast(1.1);
+  }
+</style>
+
+<script>
+  function setupMobileNav() {
+    const toggle = document.querySelector('[data-nav-toggle]');
+    const mobileNav = document.querySelector('[data-nav-mobile]');
+    if (!toggle || !mobileNav) return;
+
+    toggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  setupMobileNav();
+  document.addEventListener('astro:after-swap', setupMobileNav);
+</script>

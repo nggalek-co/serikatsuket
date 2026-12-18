@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialCard from '../components/EditorialCard.astro';
+import { mulokItems } from '../data/content';
+---
+
+<BaseLayout title="Mulok — Serikat Suket Angrembuyung">
+  <section class="card-grid-3" aria-label="Muatan Lokal">
+    {mulokItems.map((item) => (
+      <EditorialCard item={item} />
+    ))}
+  </section>
+</BaseLayout>

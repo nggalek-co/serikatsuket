@@ -1,0 +1,90 @@
+---
+interface Props {
+  label?: string;
+  aspect?: '16/9' | '4/3' | '1/1' | '16/10';
+  variant?: 'field' | 'coast' | 'ink' | 'cinema' | 'zine' | 'archive';
+}
+
+const {
+  label = 'Placeholder Foto',
+  aspect = '16/10',
+  variant = 'field',
+} = Astro.props;
+
+const palettes: Record<NonNullable<Props['variant']>, { bg: string; hill1: string; hill2: string; accent: string }> = {
+  field: { bg: '#E6E2D5', hill1: '#A7BEA9', hill2: '#2B5B41', accent: '#C25934' },
+  coast: { bg: '#DFE6E3', hill1: '#8CA9A2', hill2: '#1F4E37', accent: '#B87D2B' },
+  ink: { bg: '#E8E4DA', hill1: '#9EA39A', hill2: '#2D342C', accent: '#1F4E37' },
+  cinema: { bg: '#E5E1D6', hill1: '#7D9889', hill2: '#1C3F2D', accent: '#C25934' },
+  zine: { bg: '#EDE7DA', hill1: '#C5BBA6', hill2: '#3D5242', accent: '#C25934' },
+  archive: { bg: '#E4E7DF', hill1: '#97AD9B', hill2: '#264D38', accent: '#B87D2B' },
+};
+
+const palette = palettes[variant];
+---
+
+<figure class="placeholder-frame" style={`aspect-ratio: ${aspect};`}>
+  <svg
+    viewBox="0 0 800 500"
+    preserveAspectRatio="xMidYMid slice"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label={label}
+    class="placeholder-svg"
+  >
+    <rect width="800" height="500" fill={palette.bg} />
+    <circle cx="620" cy="130" r="48" fill={palette.accent} opacity="0.22" />
+    <path
+      d="M0 350 Q 190 255 410 325 T 800 295 L 800 500 L 0 500 Z"
+      fill={palette.hill1}
+      opacity="0.7"
+    />
+    <path
+      d="M0 405 Q 240 330 490 385 T 800 355 L 800 500 L 0 500 Z"
+      fill={palette.hill2}
+      opacity="0.9"
+    />
+    <g stroke={palette.bg} stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55">
+      <path d="M120 435 C 118 395, 108 370, 92 348" />
+      <path d="M120 435 C 122 390, 130 362, 146 338" />
+      <path d="M120 435 C 120 398, 120 375, 120 342" />
+    </g>
+  </svg>
+  <figcaption class="placeholder-badge">{label}</figcaption>
+</figure>
+
+<style>
+  .placeholder-frame {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--surface);
+  }
+
+  .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .placeholder-frame:hover .placeholder-svg {
+    transform: scale(1.02);
+  }
+
+  .placeholder-badge {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+    background-color: rgba(244, 241, 234, 0.9);
+    border: 1px solid rgba(24, 29, 23, 0.14);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import coastImage from '../assets/asset-ssa-1.webp';
+---
+
+<BaseLayout title="Tentang Kami — Serikat Suket Angrembuyung">
+  <section class="about-grid" aria-label="Tentang Serikat Suket Angrembuyung">
+    <div>
+      <p class="about-copy">
+        <strong>Serikat Suket Angrembuyung (SSA)</strong> adalah kolektif seni multi disiplin yang
+        berdiri pada 25 Agustus 2016 dan berbasis di Trenggalek, Jawa Timur, Indonesia. Kolektif ini
+        merupakan wadah pemuda lokal Trenggalek yang meliputi mahasiswa, jurnalis, peneliti, pembuat
+        film, seniman, dan pekerja kreatif lain yang memiliki kesadaran artistik untuk menyuarakan
+        isu sosial, budaya, dan ekologi. Saat ini Serikat Suket fokus pada pendokumentasian dan
+        pengarsipan pengetahuan lokal, karya seni, dan situs sejarah melalui berbagai medium.
+      </p>
+
+      <dl class="about-meta">
+        <div>
+          <dt>Berdiri</dt>
+          <dd>25 Agustus 2016</dd>
+        </div>
+        <div>
+          <dt>Basis</dt>
+          <dd>Trenggalek, Jawa Timur</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero-media">
+      <Image
+        src={coastImage}
+        alt="Tebing pesisir dan lanskap alam Trenggalek"
+        class="media-cover"
+        loading="eager"
+      />
+    </div>
+  </section>
+</BaseLayout>

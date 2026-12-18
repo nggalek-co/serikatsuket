@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { praktikItems } from '../data/content';
+---
+
+<BaseLayout title="Praktik — Serikat Suket Angrembuyung">
+  <section class="praktik-list" aria-label="Praktik Seni Kolektif">
+    {praktikItems.map((item) => (
+      <article class:list={['praktik-item', { 'praktik-item--reverse': item.reverse }]}>
+        <div class="praktik-media hero-media">
+          <Image
+            src={item.image}
+            alt={item.alt}
+            class="media-cover media-aspect-16-10"
+          />
+        </div>
+        <div class="praktik-content">
+          <h1 class="praktik-title">{item.title}</h1>
+          <p class="praktik-desc">{item.description}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import PlaceholderImage from './PlaceholderImage.astro';
+import type { EditorialCardItem } from '../data/content';
+
+interface Props {
+  item: EditorialCardItem;
+}
+
+const { item } = Astro.props;
+---
+
+<article class="editorial-card">
+  <div class="editorial-card-media">
+    <PlaceholderImage
+      label={item.placeholderLabel}
+      aspect="16/10"
+      variant={item.variant}
+    />
+  </div>
+  <h2 class="editorial-card-title">{item.title}</h2>
+  <p class="editorial-card-excerpt">{item.excerpt}</p>
+  {item.meta && <span class="editorial-card-meta">{item.meta}</span>}
+</article>

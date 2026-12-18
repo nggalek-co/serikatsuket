@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialCard from '../components/EditorialCard.astro';
+import { risalahItems } from '../data/content';
+---
+
+<BaseLayout title="Risalah — Serikat Suket Angrembuyung">
+  <section class="card-grid-4" aria-label="Arsip Risalah">
+    {risalahItems.map((item) => (
+      <EditorialCard item={item} />
+    ))}
+  </section>
+</BaseLayout>

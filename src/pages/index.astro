@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import landingHero from '../assets/landing-hero.webp';
+import { praktikItems, giatItems } from '../data/content';
+
+const featuredGiat = giatItems.filter((item) => item.image).slice(0, 3);
+---
+
+<BaseLayout title="Serikat Suket Angrembuyung">
+  <section class="hero-section" aria-labelledby="hero-heading">
+    <h1 id="hero-heading" class="hero-title">SERIKAT SUKET ANGREMBUYUNG</h1>
+    <div class="hero-media hero-media--landing">
+      <Image
+        src={landingHero}
+        alt="Dokumentasi aktivitas melukis dan merekam di tengah persawahan Trenggalek"
+        class="media-cover hero-img"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <section class="home-intro" aria-label="Ringkasan Kolektif">
+    <p class="home-intro-text">
+      Kolektif seni multi disiplin berbasis di Trenggalek, Jawa Timur (berdiri 25 Agustus 2016)
+      yang berfokus pada pendokumentasian pengetahuan lokal, karya seni, dan isu ekologi.
+    </p>
+    <a href="/tentang-kami" class="text-link">Tentang Kami →</a>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-praktik-heading">
+    <div class="section-head">
+      <h2 id="home-praktik-heading" class="section-kicker">PRAKTIK</h2>
+      <a href="/praktik" class="text-link">Lihat Semua →</a>
+    </div>
+    <div class="home-praktik-grid">
+      {praktikItems.map((item) => (
+        <a href="/praktik" class="home-mini-card">
+          <div class="hero-media">
+            <Image
+              src={item.image}
+              alt={item.alt}
+              class="media-cover media-aspect-16-10"
+            />
+          </div>
+          <h3 class="home-mini-title">{item.title}</h3>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-giat-heading">
+    <div class="section-head">
+      <h2 id="home-giat-heading" class="section-kicker">GIAT PILIHAN</h2>
+      <a href="/giat" class="text-link">Lihat Semua →</a>
+    </div>
+    <div class="home-giat-grid">
+      {featuredGiat.map((item) => (
+        <a href="/giat" class="home-giat-item">
+          <div class="hero-media">
+            <Image
+              src={item.image!}
+              alt={item.alt ?? item.title}
+              class="media-cover media-aspect-1-1"
+            />
+          </div>
+          <div>
+            <h3 class="giat-title">{item.title}</h3>
+            <p class="giat-tag">{item.tag}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

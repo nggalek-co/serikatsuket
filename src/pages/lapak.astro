@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialCard from '../components/EditorialCard.astro';
+import { lapakItems } from '../data/content';
+---
+
+<BaseLayout title="Lapak — Serikat Suket Angrembuyung">
+  <section class="card-grid-3" aria-label="Lapak Kolektif">
+    {lapakItems.map((item) => (
+      <EditorialCard item={item} />
+    ))}
+  </section>
+</BaseLayout>
