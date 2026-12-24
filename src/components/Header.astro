@@ -28,7 +28,9 @@ const navItems =
 
 const isActive = (href: string) => {
   if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  return currentPath === href || currentPath.startsWith(`${href}/`) ||
+    (href === '/praktik' && currentPath.startsWith('/karya/')) ||
+    (href === '/giat' && currentPath.startsWith('/dokumentasi-giat/'));
 };
 ---
 

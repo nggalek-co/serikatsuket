@@ -5,12 +5,14 @@ import type { EditorialCardItem } from '../lib/cms';
 
 interface Props {
   item: EditorialCardItem;
+  href?: string;
 }
 
-const { item } = Astro.props;
+const { item, href } = Astro.props;
+const Card = href ? 'a' : 'article';
 ---
 
-<article class="editorial-card">
+<Card class:list={['editorial-card', { 'content-link': href }]} href={href}>
   <div class="editorial-card-media">
     {item.image ? (
       <Image
@@ -30,4 +32,4 @@ const { item } = Astro.props;
   <h2 class="editorial-card-title">{item.title}</h2>
   <p class="editorial-card-excerpt">{item.excerpt}</p>
   {item.meta && <span class="editorial-card-meta">{item.meta}</span>}
-</article>
+</Card>
