@@ -17,6 +17,9 @@ export default defineConfig(({ isPreview }) => ({
     entrypoint: './src/worker.ts',
     workersDev: false,
     previewUrls: true,
+    // cf Previews must opt into Workers Cache as well as the Astro provider.
+    // Keep each deployment (and Preview) isolated; no cross-version cache.
+    cache: { enabled: true, crossVersionCache: false },
     domains: isPreview ? [] : ['serikatsuket.nggalek.co'],
     triggers: isPreview ? [] : [
       triggers.scheduled({

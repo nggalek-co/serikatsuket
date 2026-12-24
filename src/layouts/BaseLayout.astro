@@ -70,6 +70,7 @@ const footerBerdiri =
     <ClientRouter />
   </head>
   <body>
+    <div class="navigation-progress" aria-hidden="true"></div>
     <EmDashBodyStart page={page} />
     <Header menu={menuResult.data} />
     <main>
@@ -81,3 +82,18 @@ const footerBerdiri =
     <EmDashBodyEnd page={page} />
   </body>
 </html>
+
+<script>
+  let pending: ReturnType<typeof setTimeout> | undefined;
+  function stopProgress() {
+    clearTimeout(pending);
+    document.documentElement.classList.remove('is-navigating');
+  }
+  document.addEventListener('astro:before-preparation', () => {
+    document.documentElement.classList.add('is-navigating');
+    clearTimeout(pending);
+    pending = setTimeout(stopProgress, 8000);
+  });
+  document.addEventListener('astro:after-swap', stopProgress);
+  document.addEventListener('astro:page-load', stopProgress);
+</script>

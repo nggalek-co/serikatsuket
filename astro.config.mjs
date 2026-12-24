@@ -6,6 +6,12 @@ import { d1, r2 } from '@emdash-cms/cloudflare';
 import { defineConfig } from 'astro/config';
 import emdash from 'emdash/astro';
 
+// Production publish invalidates the matching collection/entry tags. A
+// shared-data Preview has a separate cache namespace, so keep its TTL short.
+const previewBuild = Boolean(process.env.SERIKAT_PREVIEW_DB_ID);
+const indexTtl = previewBuild ? { maxAge: 120, swr: 60 } : { maxAge: 86_400, swr: 604_800 };
+const detailTtl = previewBuild ? { maxAge: 120, swr: 60 } : { maxAge: 900, swr: 60 };
+
 // https://astro.build/config
 export default defineConfig({
   output: 'server',
@@ -22,13 +28,22 @@ export default defineConfig({
     provider: cacheCloudflare(),
   },
   routeRules: {
-    '/': { maxAge: 86_400, swr: 604_800, tags: ['beranda', 'giat', 'praktik', 'all'] },
-    '/tentang-kami': { maxAge: 86_400, swr: 604_800, tags: ['tentang', 'all'] },
-    '/giat': { maxAge: 86_400, swr: 604_800, tags: ['giat', 'all'] },
-    '/praktik': { maxAge: 86_400, swr: 604_800, tags: ['praktik', 'all'] },
-    '/mulok': { maxAge: 86_400, swr: 604_800, tags: ['mulok', 'all'] },
-    '/risalah': { maxAge: 86_400, swr: 604_800, tags: ['risalah', 'all'] },
-    '/lapak': { maxAge: 86_400, swr: 604_800, tags: ['lapak', 'all'] },
+    '/': { ...indexTtl, tags: ['beranda', 'giat', 'praktik', 'all'] },
+    '/tentang-kami': { ...indexTtl, tags: ['tentang', 'all'] },
+    '/giat': { ...indexTtl, tags: ['giat', 'all'] },
+    '/praktik': { ...indexTtl, tags: ['praktik', 'all'] },
+    '/mulok': { ...indexTtl, tags: ['mulok', 'all'] },
+    '/risalah': { ...indexTtl, tags: ['risalah', 'all'] },
+    '/lapak': { ...indexTtl, tags: ['lapak', 'all'] },
+    // Explicit public paths only: never opt into caching for CMS/admin/API.
+    '/praktik/[slug]': { ...detailTtl, tags: ['praktik', 'karya', 'all'] },
+    '/giat/[slug]': { ...detailTtl, tags: ['giat', 'dokumentasi_giat', 'all'] },
+    '/mulok/[slug]': { ...detailTtl, tags: ['mulok', 'all'] },
+    '/risalah/[slug]': { ...detailTtl, tags: ['risalah', 'all'] },
+    '/lapak/[slug]': { ...detailTtl, tags: ['lapak', 'all'] },
+    '/karya/[slug]': { ...detailTtl, tags: ['karya', 'praktik', 'all'] },
+    '/dokumentasi-giat/[slug]': { ...detailTtl, tags: ['dokumentasi_giat', 'giat', 'all'] },
+    '/dokumentasi_giat/[slug]': { ...detailTtl, tags: ['dokumentasi_giat', 'giat', 'all'] },
   },
   integrations: [
     react(),

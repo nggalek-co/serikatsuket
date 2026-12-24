@@ -19,7 +19,8 @@ type Section = keyof typeof sections;
 const routeCollection = Astro.params.collection === 'dokumentasi_giat' ? 'dokumentasi-giat' : Astro.params.collection;
 const slug = decodeSlug(Astro.params.slug);
 if (!slug || !routeCollection || !Object.hasOwn(sections, routeCollection)) {
-  return new Response('Halaman tidak ditemukan', { status: 404 });
+  Astro.cache?.set(false);
+  return new Response('Halaman tidak ditemukan', { status: 404, headers: { 'Cache-Control': 'private, no-store' } });
 }
 const section = sections[routeCollection as Section];
 const collection = routeCollection === 'dokumentasi-giat' ? 'dokumentasi_giat' : routeCollection;
@@ -33,20 +34,41 @@ type DetailData = {
 };
 // A valid EmDash signed preview uses a stored ID; ordinary links use the public slug.
 // getEmDashEntry handles both, including middleware-controlled draft visibility.
-const { entry, error } = await getEmDashEntry<string, DetailData>(collection, slug);
+const { entry, error, cacheHint } = await getEmDashEntry<string, DetailData>(collection, slug);
 if (error) throw error;
-if (!entry) return new Response('Halaman tidak ditemukan', { status: 404 });
+if (!entry) {
+  Astro.cache?.set(false);
+  return new Response('Halaman tidak ditemukan', { status: 404, headers: { 'Cache-Control': 'private, no-store' } });
+}
+if (Astro.cache?.enabled) {
+  Astro.cache.set(cacheHint);
+  // Keep the generic route safe even if a provider does not match an explicit
+  // path rule to its dynamic [collection] segment. Empty portfolio lists also
+  // carry the child collection tag so a first publish invalidates the page.
+  const linkedCollection = 'child' in section
+    ? (section.child === 'dokumentasi-giat' ? 'dokumentasi_giat' : section.child)
+    : 'parent' in section ? section.parent : undefined;
+  Astro.cache.set({
+    maxAge: Astro.url.hostname.endsWith('.workers.dev') ? 120 : 900,
+    swr: 60,
+    tags: [collection, ...(linkedCollection ? [linkedCollection] : []), 'all'],
+  });
+}
 const data = entry.data;
 
-// No route caching for detail pages until all reference/preview invalidation
-// scenarios have been exercised. Existing index cache rules remain unchanged.
-Astro.response.headers.set('Cache-Control', 'private, no-store');
+// Native EmDash middleware bypasses route cache for signed-in editors,
+// edit mode and signed preview tokens. Extra no-store for any preview/edit
+// query and user context, even when the token is invalid.
+if (Astro.url.searchParams.has('_preview') || Astro.url.searchParams.has('_edit') || Astro.locals.user) {
+  Astro.response.headers.set('Cache-Control', 'private, no-store');
+}
 const references = 'child' in section
   ? await getEmDashReferences<DetailData>(collection, entry.id, 'portofolio', { limit: 100 })
   : 'parentField' in section
     ? await getEmDashReferences<DetailData>(collection, entry.id, section.parentField, { limit: 1 })
     : null;
 if (references?.error) throw references.error;
+if (Astro.cache?.enabled && references?.cacheHint) Astro.cache.set(references.cacheHint);
 const parentEntry = 'parent' in section ? references?.entries[0] : undefined;
 let portfolio = 'child' in section ? [...(references?.entries ?? [])] : [];
 if ('child' in section) {
@@ -54,6 +76,7 @@ if ('child' in section) {
   while (cursor) {
     const page = await getEmDashReferences<DetailData>(collection, entry.id, 'portofolio', { cursor, limit: 100 });
     if (page.error) throw page.error;
+    if (Astro.cache?.enabled && page.cacheHint) Astro.cache.set(page.cacheHint);
     portfolio.push(...page.entries);
     cursor = page.nextCursor;
   }
