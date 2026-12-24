@@ -46,6 +46,9 @@ export default defineConfig(({ isPreview }) => ({
       EMDASH_MIGRATIONS_MODE: isPreview ? bindings.text('check') : undefined,
     },
     exports: {
+      // Preserve caching on the default entrypoint even when the Preview
+      // uploader does not propagate the global cache option.
+      default: exports.worker({ cache: { enabled: true } }),
       EmDashRoom: exports.durableObject({
         storage: 'sqlite',
       }),
