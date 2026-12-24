@@ -77,7 +77,7 @@ if (featuredPraktik.length === 0) {
     </div>
     <div class="home-praktik-grid">
       {featuredPraktik.map((item) => (
-        <a href="/praktik" class="home-mini-card">
+        <a href={`/praktik/${encodeURIComponent(item.id)}`} class="home-mini-card">
           <div class="hero-media">
             {item.data.gambar_sampul ? (
               <Image
@@ -106,7 +106,7 @@ if (featuredPraktik.length === 0) {
     </div>
     <div class="home-giat-grid">
       {featuredGiat.map((item) => (
-        <a href="/giat" class="home-giat-item">
+        <a href={`/giat/${encodeURIComponent(item.id)}`} class="home-giat-item">
           <div class="hero-media">
             {item.data.gambar_sampul ? (
               <Image

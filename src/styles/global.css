@@ -605,3 +605,27 @@ main {
   color: var(--accent);
   letter-spacing: 0.04em;
 }
+
+/* Detail pages and portfolios, matching the existing editorial layout. */
+.content-link { color: inherit; }
+.content-link:hover :is(h1, h2, h3) { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
+.content-link:focus-visible, .detail-breadcrumb a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.detail-breadcrumb { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.75rem; font-size: .85rem; color: var(--ink-muted); }
+.detail-breadcrumb a { text-decoration: underline; text-underline-offset: .2em; }
+.detail-article { max-width: 850px; margin-inline: auto; }
+.detail-article h1 { font: 600 clamp(2rem, 4.8vw, 4rem)/1.1 var(--font-display); color: var(--accent); margin: .5rem 0 1.25rem; overflow-wrap: anywhere; }
+.detail-meta { color: var(--ink-muted); font-size: .9rem; }
+.detail-summary { font-size: clamp(1rem, 2vw, 1.3rem); line-height: 1.65; }
+.detail-cover { margin-block: 2rem; }
+.detail-cover img { max-height: 680px; object-fit: contain; }
+.detail-body { margin-block: 2rem; overflow-wrap: anywhere; }
+.detail-body a { color: var(--accent); text-decoration: underline; }
+.detail-body img { max-width: 100%; height: auto; }
+.detail-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; margin-block: 2rem; }
+.detail-gallery figure { margin: 0; }
+.detail-gallery img { border: 1px solid var(--border); border-radius: var(--radius); }
+.detail-gallery figcaption { font-size: .85rem; color: var(--ink-muted); margin-top: .4rem; }
+.detail-portfolio { border-top: 1px solid var(--border); margin-top: 3rem; padding-top: 2rem; }
+.detail-portfolio > h2 { font-family: var(--font-display); color: var(--accent); }
+.detail-empty { color: var(--ink-muted); }
+.detail-price { font-size: 1.35rem; font-weight: 600; }

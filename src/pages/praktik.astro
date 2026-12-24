@@ -15,7 +15,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 <BaseLayout title="Praktik">
   <section class="praktik-list" aria-label="Praktik Seni Kolektif">
     {entries.map((item, index) => (
-      <article class:list={['praktik-item', { 'praktik-item--reverse': index % 2 === 1 }]}>
+      <a href={`/praktik/${encodeURIComponent(item.id)}`} class:list={['praktik-item content-link', { 'praktik-item--reverse': index % 2 === 1 }]}>
         <div class="praktik-media hero-media">
           {item.data.gambar_sampul ? (
             <Image
@@ -32,10 +32,10 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
           )}
         </div>
         <div class="praktik-content">
-          <h1 class="praktik-title">{item.data.judul}</h1>
+          <h2 class="praktik-title">{item.data.judul}</h2>
           <p class="praktik-desc">{item.data.deskripsi}</p>
         </div>
-      </article>
+      </a>
     ))}
   </section>
 </BaseLayout>

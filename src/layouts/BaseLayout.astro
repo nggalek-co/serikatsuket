@@ -10,9 +10,10 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  content?: { collection: string; id: string; slug?: string };
 }
 
-const { title, description } = Astro.props;
+const { title, description, content } = Astro.props;
 
 const [settingsResult, menuResult, pengaturanResult] = await Promise.all([
   getSiteSettingsWithCacheHint(),
@@ -38,8 +39,9 @@ const pageDescription = description ?? siteTagline;
 
 const page = createPublicPageContext({
   Astro,
-  kind: 'custom',
-  pageType: 'website',
+  kind: content ? 'content' : 'custom',
+  content,
+  pageType: content ? 'article' : 'website',
   title: fullTitle,
   pageTitle,
   description: pageDescription,

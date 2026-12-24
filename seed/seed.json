@@ -287,6 +287,14 @@
           "label": "Konten Placeholder",
           "type": "boolean",
           "defaultValue": false
+        },
+        {
+          "slug": "portofolio",
+          "label": "Dokumentasi Giat",
+          "type": "reference",
+          "validation": {
+            "relation": "dokumentasi_giat_program"
+          }
         }
       ]
     },
@@ -409,6 +417,14 @@
           "label": "Konten Placeholder",
           "type": "boolean",
           "defaultValue": false
+        },
+        {
+          "slug": "portofolio",
+          "label": "Karya",
+          "type": "reference",
+          "validation": {
+            "relation": "karya_bidang"
+          }
         }
       ]
     },
@@ -785,6 +801,274 @@
           "defaultValue": false
         }
       ]
+    },
+    {
+      "slug": "karya",
+      "label": "Karya",
+      "labelSingular": "Karya",
+      "description": "Portofolio per bidang praktik. Pilih satu induk untuk setiap entri.",
+      "icon": "image",
+      "routable": true,
+      "urlPattern": "/karya/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search"
+      ],
+      "titleField": "judul",
+      "sortOrder": 15,
+      "admin": {
+        "listColumns": [
+          "waktu",
+          "urutan"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "judul",
+          "label": "Judul",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "bidang",
+          "label": "Bidang Praktik",
+          "type": "reference",
+          "required": true,
+          "validation": {
+            "relation": "karya_bidang"
+          }
+        },
+        {
+          "slug": "waktu",
+          "label": "Tanggal / Tahun",
+          "type": "string",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "deskripsi",
+          "label": "Deskripsi",
+          "type": "text",
+          "options": {
+            "rows": 4
+          },
+          "validation": {
+            "maxLength": 1000
+          }
+        },
+        {
+          "slug": "gambar_sampul",
+          "label": "Gambar Sampul",
+          "type": "image"
+        },
+        {
+          "slug": "konten",
+          "label": "Konten",
+          "type": "portableText"
+        },
+        {
+          "slug": "galeri",
+          "label": "Galeri",
+          "type": "repeater",
+          "validation": {
+            "minItems": 0,
+            "maxItems": 12,
+            "subFields": [
+              {
+                "slug": "gambar",
+                "label": "Gambar",
+                "type": "image",
+                "required": true
+              },
+              {
+                "slug": "keterangan",
+                "label": "Keterangan",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "urutan",
+          "label": "Urutan",
+          "type": "integer",
+          "indexed": true,
+          "defaultValue": 0,
+          "validation": {
+            "min": 0,
+            "max": 9999
+          }
+        },
+        {
+          "slug": "label_placeholder",
+          "type": "string",
+          "label": "Label Placeholder",
+          "description": "Teks kecil pada bingkai gambar saat entri belum memiliki gambar sampul. Contoh: “Placeholder · Mulok 01”.",
+          "required": false
+        },
+        {
+          "slug": "varian_placeholder",
+          "label": "Varian Gambar Placeholder",
+          "type": "select",
+          "defaultValue": "field",
+          "validation": {
+            "options": [
+              "field",
+              "coast",
+              "ink",
+              "cinema",
+              "zine",
+              "archive"
+            ]
+          }
+        },
+        {
+          "slug": "adalah_placeholder",
+          "label": "Konten Placeholder",
+          "type": "boolean",
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "dokumentasi_giat",
+      "label": "Dokumentasi Giat",
+      "labelSingular": "Dokumentasi Giat",
+      "description": "Portofolio per program giat. Pilih satu induk untuk setiap entri.",
+      "icon": "calendar-blank",
+      "routable": true,
+      "urlPattern": "/dokumentasi-giat/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search"
+      ],
+      "titleField": "judul",
+      "sortOrder": 16,
+      "admin": {
+        "listColumns": [
+          "waktu",
+          "urutan"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "judul",
+          "label": "Judul",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "program",
+          "label": "Program Giat",
+          "type": "reference",
+          "required": true,
+          "validation": {
+            "relation": "dokumentasi_giat_program"
+          }
+        },
+        {
+          "slug": "waktu",
+          "label": "Tanggal / Tahun",
+          "type": "string",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "gambar_sampul",
+          "label": "Gambar Sampul",
+          "type": "image"
+        },
+        {
+          "slug": "deskripsi",
+          "label": "Deskripsi",
+          "type": "text",
+          "options": {
+            "rows": 4
+          },
+          "validation": {
+            "maxLength": 1000
+          }
+        },
+        {
+          "slug": "konten",
+          "label": "Konten",
+          "type": "portableText"
+        },
+        {
+          "slug": "galeri",
+          "label": "Galeri",
+          "type": "repeater",
+          "validation": {
+            "minItems": 0,
+            "maxItems": 12,
+            "subFields": [
+              {
+                "slug": "gambar",
+                "label": "Gambar",
+                "type": "image",
+                "required": true
+              },
+              {
+                "slug": "keterangan",
+                "label": "Keterangan",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "urutan",
+          "label": "Urutan",
+          "type": "integer",
+          "indexed": true,
+          "defaultValue": 0,
+          "validation": {
+            "min": 0,
+            "max": 9999
+          }
+        },
+        {
+          "slug": "label_placeholder",
+          "type": "string",
+          "label": "Label Placeholder",
+          "description": "Teks kecil pada bingkai gambar saat entri belum memiliki gambar sampul. Contoh: “Placeholder · Mulok 01”.",
+          "required": false
+        },
+        {
+          "slug": "varian_placeholder",
+          "label": "Varian Gambar Placeholder",
+          "type": "select",
+          "defaultValue": "archive",
+          "validation": {
+            "options": [
+              "field",
+              "coast",
+              "ink",
+              "cinema",
+              "zine",
+              "archive"
+            ]
+          }
+        },
+        {
+          "slug": "adalah_placeholder",
+          "label": "Konten Placeholder",
+          "type": "boolean",
+          "defaultValue": false
+        }
+      ]
     }
   ],
   "taxonomies": [
@@ -1090,6 +1374,19 @@
           "varian_placeholder": "zine",
           "adalah_placeholder": false,
           "label_placeholder": "Placeholder · Zine & Terbitan Lainnya"
+        }
+      },
+      {
+        "id": "praktik-pertunjukan",
+        "slug": "pertunjukan",
+        "status": "published",
+        "data": {
+          "judul": "PERTUNJUKAN",
+          "deskripsi": "Dokumentasi karya pertunjukan Serikat Suket.",
+          "urutan": 4,
+          "varian_placeholder": "field",
+          "adalah_placeholder": false,
+          "label_placeholder": "Placeholder · Pertunjukan"
         }
       }
     ],
@@ -1398,5 +1695,27 @@
         }
       }
     ]
-  }
+  },
+  "relations": [
+    {
+      "slug": "karya_bidang",
+      "parentCollection": "karya",
+      "childCollection": "praktik",
+      "parentLabel": "Karya",
+      "parentLabelSingular": "Karya",
+      "childLabel": "Bidang Praktik",
+      "childLabelSingular": "Bidang Praktik",
+      "maxChildrenPerParent": 1
+    },
+    {
+      "slug": "dokumentasi_giat_program",
+      "parentCollection": "dokumentasi_giat",
+      "childCollection": "giat",
+      "parentLabel": "Dokumentasi Giat",
+      "parentLabelSingular": "Dokumentasi Giat",
+      "childLabel": "Program Giat",
+      "childLabelSingular": "Program Giat",
+      "maxChildrenPerParent": 1
+    }
+  ]
 }

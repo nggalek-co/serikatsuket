@@ -15,6 +15,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
   <section class="card-grid-3" aria-label="Lapak Kolektif">
     {entries.map((item) => (
       <EditorialCard
+        href={`/lapak/${encodeURIComponent(item.id)}`}
         item={{
           title: item.data.judul,
           excerpt: item.data.ringkasan,

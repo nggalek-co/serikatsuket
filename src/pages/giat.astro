@@ -15,7 +15,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 <BaseLayout title="Giat">
   <section class="giat-grid" aria-label="Daftar Giat">
     {entries.map((item) => (
-      <article class="giat-card">
+      <a class="giat-card content-link" href={`/giat/${encodeURIComponent(item.id)}`}>
         <div class="hero-media">
           {item.data.gambar_sampul ? (
             <Image
@@ -35,7 +35,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
           <h2 class="giat-title">{item.data.judul}</h2>
           <p class="giat-tag">{termLabel(item.data.terms, 'kategori_giat') ?? item.data.deskripsi}</p>
         </div>
-      </article>
+      </a>
     ))}
   </section>
 </BaseLayout>
